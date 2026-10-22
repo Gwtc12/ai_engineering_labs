@@ -5,6 +5,7 @@ Run after completing the TODOs: python image_cap.py images/your-photo.jpg
 """
 import sys
 from pathlib import Path
+from typing import cast
 from PIL import Image
 from transformers import AutoProcessor, BlipForConditionalGeneration
 
@@ -13,7 +14,11 @@ MODEL_ID = "Salesforce/blip-image-captioning-base"
 
 def main(image_path: Path):
     processor = AutoProcessor.from_pretrained(MODEL_ID)
-    model = BlipForConditionalGeneration.from_pretrained(MODEL_ID)
+    # cast: the transformers stubs make Pylance infer a tuple return type
+    model = cast(
+        BlipForConditionalGeneration,
+        BlipForConditionalGeneration.from_pretrained(MODEL_ID),
+    )
 
     image = Image.open(image_path).convert("RGB")
 

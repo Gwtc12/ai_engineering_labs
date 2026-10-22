@@ -1,0 +1,7 @@
+# IBM Skills Network labs: chatbot + Flask web interface (Python 3.11)
+transformers==4.41.2
+torch==2.2.2
+accelerate==0.30.1
+numpy==1.26.4
+Flask
+Flask-Cors
